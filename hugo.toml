@@ -1,0 +1,72 @@
+baseURL = 'https://www.phisiescloud.com/'
+locale = 'en-US'
+title = 'Phisies Cloud Virtualization Blog'
+timeZone = 'Europe/Berlin'
+enableRobotsTXT = true
+capitalizeListTitles = false
+
+[params]
+  description = 'VMware, NSX, Horizon, vSphere, ESXi, AppVolumes, DEM'
+  author = 'Philipp'
+  twitter = 'https://twitter.com/Ph1sie'
+  linkedin = 'https://www.linkedin.com/in/philipp-siebers-bb1517bb/'
+  disclaimer = 'The views and opinions expressed on this blog are strictly my own and do not reflect the views and opinions of my employer. I take no responsibility for any damages that might occur.'
+
+# Comments via GitHub Discussions (https://giscus.app). Off while repo is empty.
+[params.giscus]
+  repo = ''
+  repoId = ''
+  category = ''
+  categoryId = ''
+
+[taxonomies]
+  tag = 'tags'
+
+[pagination]
+  disableAliases = true
+
+[outputs]
+  home = ['html', 'rss', 'searchindex']
+  section = ['html']
+  taxonomy = ['html']
+  term = ['html']
+
+# /rss.xml is an address Blogger already served
+[outputFormats.rss]
+  baseName = 'rss'
+[outputFormats.searchindex]
+  mediaType = 'application/json'
+  baseName = 'search'
+  isPlainText = true
+  notAlternative = true
+
+[markup.goldmark.extensions.typographer]
+  disable = true
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+[markup.highlight]
+  noClasses = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[[menus.main]]
+  name = 'All posts'
+  pageRef = '/posts'
+  weight = 1
+[[menus.main]]
+  name = 'Topics'
+  pageRef = '/tags'
+  weight = 2
+[[menus.main]]
+  name = 'About'
+  pageRef = '/about'
+  weight = 3
+[[menus.main]]
+  name = 'Search'
+  pageRef = '/search'
+  weight = 4
+
+[caches.images]
+  dir = ':cacheDir/images'
+  maxAge = -1

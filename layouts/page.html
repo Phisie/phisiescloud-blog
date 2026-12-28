@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $de := eq .Params.lang "de" }}{{ $post := eq .Section "posts" }}{{ $f := cond $de "02.01.2006" "2 January 2006" }}
+{{ $toc := and $post (ge (len (findRE `<li>` .TableOfContents)) 3) }}
+<article class="post{{ if $toc }} has-toc{{ end }}">
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{ if $post }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $f }}</time>{{ if ne (.Date.Format "2006-01-02") (.Lastmod.Format "2006-01-02") }}, {{ cond $de "aktualisiert am" "updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format $f }}</time>{{ end }}{{ with .Params.translation }}. <a href="{{ strings.TrimPrefix "/" . | relURL }}" hreflang="{{ cond $de "en" "de" }}">{{ cond $de "Read this post in English" "Diesen Beitrag auf Deutsch lesen" }}</a>{{ end }}</p>{{ end }}
+  </header>
+  {{ if $toc }}<details class="toc" open><summary>{{ cond $de "Inhalt" "On this page" }}</summary>{{ .TableOfContents }}</details>{{ end }}
+  <div class="body">
+    {{ .Content }}
+    {{ if $post }}
+    {{ with .GetTerms "tags" }}<ul class="tags" aria-label="Topics">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+    {{ partial "comments.html" . }}
+    <nav class="next" aria-label="More posts">
+      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>Older post</span>{{ .Title }}</a>{{ end }}
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Newer post</span>{{ .Title }}</a>{{ end }}
+    </nav>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,1 @@
+<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time><a href="{{ .RelPermalink }}"{{ with .Params.lang }} lang="{{ . }}" hreflang="{{ . }}"{{ end }}>{{ .Title }}</a></li>

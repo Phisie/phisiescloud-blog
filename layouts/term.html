@@ -1,0 +1,5 @@
+{{ define "main" }}
+<div class="list"><h1>{{ .Title }}</h1>
+<p class="count">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}. <a href="{{ "tags/" | relURL }}">See all topics</a></p>
+{{ partial "years.html" .Pages }}</div>
+{{ end }}

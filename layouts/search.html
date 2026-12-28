@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="list"><h1>{{ .Title }}</h1>
+<form class="search" action="{{ .RelPermalink }}" role="search" data-index="{{ "search.json" | relURL }}">
+  <label for="q">Search all posts</label>
+  <input id="q" name="q" type="search" autocomplete="off" placeholder="For example esxcli or memory tiering">
+</form>
+<p class="count" id="status" role="status"></p>
+<ol id="results"></ol>
+<noscript><p>Search needs JavaScript. You can browse <a href="{{ "posts/" | relURL }}">all posts</a> instead.</p></noscript></div>
+{{ end }}

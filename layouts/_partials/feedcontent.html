@@ -1,0 +1,2 @@
+{{- $p := urls.Parse site.BaseURL -}}
+{{- return (replaceRE `(src|href)="/` (printf `$1="%s://%s/` $p.Scheme $p.Host) (replaceRE ` srcset="[^"]*"` "" .Content)) -}}

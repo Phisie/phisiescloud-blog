@@ -1,0 +1,32 @@
+{{ define "hero" }}
+{{ with resources.Get "images/clouds.jpg" }}{{ $s := .Resize "900x webp q80" }}{{ $l := .Resize "1500x webp q82" }}
+<img class="sky" src="{{ $l.RelPermalink }}" srcset="{{ $s.RelPermalink }} 900w, {{ $l.RelPermalink }} 1500w" sizes="100vw" width="1500" height="500" alt="" fetchpriority="high">
+{{ end }}
+{{ end }}
+{{ define "main" }}
+<div class="intro">
+  <h1>{{ site.Title }}</h1>
+  <p>Field notes on VMware, NSX, vSAN and Omnissa Horizon by {{ site.Params.author }}.</p>
+</div>
+{{ $posts := where site.RegularPages "Section" "posts" }}
+<div class="latest">
+{{ range first 6 $posts }}
+  <article>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+    <div>
+      <h2><a href="{{ .RelPermalink }}"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</a></h2>
+      <p>{{ .Plain | htmlUnescape | strings.TrimSpace | truncate 210 }}</p>
+    </div>
+  </article>
+{{ end }}
+</div>
+<section class="older">
+  <h2>Earlier posts</h2>
+  <ul class="rows long">{{ range first 12 (after 6 $posts) }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time><a href="{{ .RelPermalink }}"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</a></li>{{ end }}</ul>
+  <p><a class="more" href="{{ "posts/" | relURL }}">Show all {{ len $posts }} posts</a></p>
+</section>
+{{- /* Feeds at the addresses Blogger used, so existing subscribers keep receiving posts */ -}}
+{{- $atom := partial "atom.xml" . -}}
+{{- (resources.FromString "atom.xml" $atom).Publish -}}
+{{- (resources.FromString "feeds/posts/default" $atom).Publish -}}
+{{ end }}

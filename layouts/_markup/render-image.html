@@ -1,0 +1,14 @@
+{{- $r := .Page.Resources.Get .Destination | default (resources.Get .Destination) -}}
+{{- with $r -}}
+  {{- $orig := . | fingerprint -}}{{- $w := .Width -}}
+  <figure><a class="zoom" href="{{ $orig.RelPermalink }}">
+  {{- if and (gt $w 760) (ne .MediaType.SubType "gif") -}}
+    {{- $s := .Resize "760x webp q86 text" -}}{{- $l := .Resize (printf "%dx webp q88 text" (math.Min $w 1520 | int)) -}}
+    <img src="{{ $l.RelPermalink }}" srcset="{{ $s.RelPermalink }} 760w, {{ $l.RelPermalink }} {{ $l.Width }}w" sizes="(max-width: 800px) 100vw, 740px" width="{{ $w }}" height="{{ .Height }}" alt="{{ $.PlainText }}" loading="lazy" decoding="async">
+  {{- else -}}
+    <img src="{{ $orig.RelPermalink }}" width="{{ $w }}" height="{{ .Height }}" alt="{{ $.PlainText }}" loading="lazy" decoding="async">
+  {{- end -}}
+  </a>{{ with $.Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- else -}}
+  {{- if hasPrefix .Destination "http" -}}<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">{{- else -}}{{- errorf "Image %q not found in %s" .Destination .Page.File.Path -}}{{- end -}}
+{{- end -}}

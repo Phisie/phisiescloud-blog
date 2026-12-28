@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ .Params.lang | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ partial "head.html" . }}
+</head>
+<body class="{{ if .IsHome }}home{{ else }}inner{{ end }}">
+  <a class="skip" href="#main">Skip to content</a>
+  {{ block "hero" . }}{{ end }}
+  <header class="bar">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">Phisies Cloud</a>
+    <nav aria-label="Main">
+      {{ range site.Menus.main }}<a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) (and (eq .Name "All posts") (eq $.Section "posts") (not $.IsPage)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+    <button class="theme" type="button" aria-label="Switch between light and dark" title="Switch between light and dark" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer>
+    <p>{{ site.Params.disclaimer }}</p>
+    <p class="links"><a href="{{ site.Params.linkedin }}" rel="me">LinkedIn</a> <a href="{{ site.Params.twitter }}" rel="me">Twitter</a> <a href="{{ "rss.xml" | relURL }}">RSS</a>{{ with site.GetPage "/impressum" }} <a href="{{ .RelPermalink }}">Impressum</a>{{ end }}{{ with site.GetPage "/privacy" }} <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>
+  </footer>
+  {{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

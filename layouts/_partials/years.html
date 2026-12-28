@@ -1,0 +1,6 @@
+{{ range .GroupByDate "2006" }}
+<section class="year">
+  <h2 id="y{{ .Key }}">{{ .Key }}</h2>
+  <ul class="rows">{{ range .Pages }}{{ partial "row.html" . }}{{ end }}</ul>
+</section>
+{{ end }}

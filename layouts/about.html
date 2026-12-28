@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="post about">
+  <header><h1>{{ .Title }}</h1></header>
+  <div class="body">
+    {{ with resources.Get "images/philipp.jpg" }}<img src="{{ .RelPermalink }}" width="200" height="200" alt="{{ site.Params.author }}">{{ end }}
+    {{ .Content }}
+    <p><a href="{{ site.Params.linkedin }}" rel="me">Philipp on LinkedIn</a><br><a href="{{ site.Params.twitter }}" rel="me">@Ph1sie on Twitter</a></p>
+  </div>
+</article>
+{{ end }}
