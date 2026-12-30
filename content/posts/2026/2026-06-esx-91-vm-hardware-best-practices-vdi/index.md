@@ -34,30 +34,30 @@ The golden image defines the virtual hardware of every desktop in an Omnissa Hor
 
 ## Overview: Recommended settings
 
-| Setting             | Recommendation for VDI                                               |
-| ------------------- | -------------------------------------------------------------------- |
-| VM hardware version | 22, if all hosts of the cluster run on ESX 9.0 or later              |
-| vCPU                | Start with 4 vCPUs for Windows 11                                    |
-| CPU topology        | Assigned at power on                                                 |
-| CPU and RAM Hot Add | Disabled                                                             |
-| Memory reservation  | 100% for vGPU desktops, optional for all others                      |
-| Disk controller     | NVMe for new images after a test, otherwise PVSCSI                   |
-| Network adapter     | VMXNET3                                                              |
-| vTPM                | Not in the golden image, Horizon adds it to each clone               |
-| Unused devices      | Remove CD/DVD drive, USB controller and SATA controller              |
+| Setting             | Recommendation for VDI                                                       |
+| ------------------- | ---------------------------------------------------------------------------- |
+| VM hardware version | 22, if all hosts of the cluster run on ESX 9.0 or later                      |
+| vCPU                | Based on App requirements. Start with 4 vCPUs for Windows 11 Office Use Case |
+| CPU topology        | Assigned at power on                                                         |
+| CPU and RAM Hot Add | Disabled                                                                     |
+| Memory reservation  | 100% for vGPU desktops, optional for all others                              |
+| Disk controller     | NVMe                                                                         |
+| Network adapter     | VMXNET3                                                                      |
+| vTPM                | Not in the golden image, Horizon adds it to each clone                       |
+| Unused devices      | Remove CD/DVD drive, USB controller and SATA controller                      |
 
 ## VM hardware version 22
 
 Hardware version 22 was introduced with ESX 9.0 and is also the current version in ESX 9.1. These are the differences which are relevant for VDI:
 
-| Feature                      | HW version 19  | HW version 20  | HW version 21 | HW version 22 |
-| ---------------------------- | -------------- | -------------- | ------------- | ------------- |
-| Minimum ESX version          | 7.0 U2         | 8.0            | 8.0 U2        | 9.0           |
-| VMXNET3 version              | 7              | 8              | 8             | 9             |
-| Virtual NVMe version         | 1.3c           | 1.3c           | 1.3c          | 1.4           |
-| Automatic vNUMA topology     | No             | Yes            | Yes           | Yes           |
-| Max. NVMe disks per VM       | 60             | 60             | 256           | 256           |
-| Max. vGPUs per VM            | 4              | 8              | 16            | 16            |
+| Feature                  | HW version 19 | HW version 20 | HW version 21 | HW version 22 |
+| ------------------------ | ------------- | ------------- | ------------- | ------------- |
+| Minimum ESX version      | 7.0 U2        | 8.0           | 8.0 U2        | 9.0           |
+| VMXNET3 version          | 7             | 8             | 8             | 9             |
+| Virtual NVMe version     | 1.3c          | 1.3c          | 1.3c          | 1.4           |
+| Automatic vNUMA topology | No            | Yes           | Yes           | Yes           |
+| Max. NVMe disks per VM   | 60            | 60            | 256           | 256           |
+| Max. vGPUs per VM        | 4             | 8             | 16            | 16            |
 
 **NVMe 1.3c:** Version 19 and 20 already support NVMe 1.3c, but Windows VMs still use NVMe 1.0e by default. Starting with version 21, Windows 11 and Windows Server 2022 get NVMe 1.3c by default. Version 22 adds support for NVMe 1.4.
 
@@ -120,12 +120,12 @@ There is nothing to enable. If you have set NUMA related advanced settings on yo
 
 ## NVMe controller or PVSCSI
 
-| Criteria          | NVMe                                                      | PVSCSI                                       |
-| ----------------- | --------------------------------------------------------- | -------------------------------------------- |
-| CPU cost per I/O  | Lower on fast flash storage                               | Low                                          |
-| Best for          | vSAN ESA, NVMe based arrays                               | All storage types                            |
-| Windows driver    | Included in Windows                                       | Included since Windows 11 22H2               |
-| Horizon guidance  | Not the default in the Omnissa guide                      | Recommended in the Omnissa golden image guide |
+| Criteria         | NVMe                                                                                             | PVSCSI                                        |
+| ---------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| CPU cost per I/O | Lower on fast flash storage                                                                      | Low but uses SCSI commands                    |
+| Best for         | vSAN ESA, NVMe based arrays                                                                      | All storage types                             |
+| Windows driver   | Included in Windows / Linux                                                                      | Included since Windows 11 22H2                |
+| Horizon guidance | Not the default in the Omnissa guide but fully supported and the fastest options in all Guest OS | Recommended in the Omnissa golden image guide |
 
 NVMe has the shorter I/O path, which makes sense on hosts with vSAN ESA. For a single office desktop you will not notice a big difference. The benefit is the lower CPU usage across all desktops of a host, for example during a boot or logon storm.
 
@@ -207,14 +207,14 @@ VBS uses nested virtualization, which costs performance. Omnissa recommends enab
 
 These parameters can be configured in VM Options → Advanced → Configuration Parameters while the VM is powered off:
 
-| Parameter                       | Value           | Use case                                                                     |
-| ------------------------------- | --------------- | ---------------------------------------------------------------------------- |
-| `devices.hotplug`               | `FALSE`         | Users cannot eject the NIC or controller in Windows. Recommended by Omnissa  |
-| `ethernet0.linkspeed`           | `10000 - 65000` | Link speed shown in the guest                                                |
-| `ethernet0.coalescingScheme`    | `disabled`      | Lower network latency for more CPU usage. Only for special desktops          |
-| `ethernet0.pNicFeatures`        | `4`             | Enables RSS on the physical NIC. For RDSH or file servers, not for desktops  |
-| `numa.vcpu.min`                 | e.g. `6`        | Exposes vNUMA to VMs with 8 or less vCPUs. Normally not required             |
-| `sched.mem.enableTiering`       | `FALSE`         | Excludes a VM from Memory Tiering                                            |
+| Parameter                    | Value           | Use case                                                                    |
+| ---------------------------- | --------------- | --------------------------------------------------------------------------- |
+| `devices.hotplug`            | `FALSE`         | Users cannot eject the NIC or controller in Windows. Recommended by Omnissa |
+| `ethernet0.linkspeed`        | `10000 - 65000` | Link speed shown in the guest                                               |
+| `ethernet0.coalescingScheme` | `disabled`      | Lower network latency for more CPU usage. Only for special desktops         |
+| `ethernet0.pNicFeatures`     | `4`             | Enables RSS on the physical NIC. For RDSH or file servers, not for desktops |
+| `numa.vcpu.min`              | e.g. `6`        | Exposes vNUMA to VMs with 8 or less vCPUs. Normally not required            |
+| `sched.mem.enableTiering`    | `FALSE`         | Excludes a VM from Memory Tiering. only required for vGPU enabled VMs       |
 
 For most pools only `devices.hotplug` is required. Every additional parameter should have a reason and should be documented, as nobody will remember it after two years.
 
@@ -287,5 +287,3 @@ Always check a clone and not only the golden image, as the clone is what your us
 <https://knowledge.broadcom.com/external/article/368812/how-to-change-the-vmxnet3-link-speed-of.html>\
 **Omnissa: Creating optimized Windows images for Horizon VMs**\
 <https://techzone.omnissa.com/resource/manually-creating-optimized-windows-images-horizon-vms>\
-**Omnissa: Persistent disks for dedicated instant clones**\
-<https://docs.omnissa.com/WindowsDesktops-and-Applications-in-Horizon-V2306/UsingPersistentDisksforDedicatedInstantClones>
