@@ -1,7 +1,6 @@
 ---
 title: "Updates in Memory Tiering in VCF 9.1 vSphere 9.1"
-date: 2026-12-28
-draft: true
+date: 2026-05-20
 url: /2026/05/updates-in-memory-tiering-in-vcf91.html
 tags: ["VCF", "vSphere", "Memory Tiering", "NVMe", "Omnissa Horizon"]
 ---
@@ -9,6 +8,11 @@ tags: ["VCF", "vSphere", "Memory Tiering", "NVMe", "Omnissa Horizon"]
 Memory Tiering has been around the corner for a while now in VCF 9.0. The demand for DRAM is still high. Memory Tiering helps to reduce the DRAM demand by storing cold memory pages on NVME based SSDs to extent ESXi-hosts DRAM. This post covers the configuration of this feature in 9.1 including advanced parameters and guidance for usage in Omnissa Horizon VDI environments.
 
 If you are on VCF 9.0 you can check out my previous blog post:
+
+[All about Memory Tiering configuration in VCF 9 / vSphere 9 – Phisies Cloud Virtualization Blog](https://phisiescloud.com/2025/11/all-about-memory-tiering-configuration.html)
+
+
+
 <!-- TODO: Link zum 9.0-Beitrag einfügen -->
 
 **Agenda:**
@@ -84,7 +88,7 @@ The following configurations are host specific. They can also be configured at s
 Configure the percentage of Tiered Memory on the SSD device. You can use the following examples as reference. The default value from VMware is 100% which doubles the memory. You can also use values like 50% in case you run RAM intensive workloads like SQL servers.
 
 | NVME SSD Disk Size | DRAM-Size | NVMe Tier RAM Size | Tier_Size_Pct (%) |
-|--------------------|-----------|--------------------|-------------------|
+| ------------------ | --------- | ------------------ | ----------------- |
 | 512 GB             | 256 GB    | 256 GB             | 100               |
 | 128 GB             | 256 GB    | 128 GB             | 50                |
 | 512 GB             | 256 GB    | 512 GB             | 200               |
